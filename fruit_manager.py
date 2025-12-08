@@ -11,7 +11,12 @@ def ouvrir_inventaire(path: str="data/inventaire.json") -> None:
 def ouvrir_tresorerie(path: str="data/tresorerie.txt") -> None:
     with open(path, "r", encoding="utf-8") as f:
         tresorerie = f.read()
-        return tresorerie
+        return float(tresorerie)
+
+def ouvrir_prix(path: str="data/prix.json") -> None:
+    with open(path, "r", encoding="utf-8") as f:
+        prix = json.load(f)
+        return prix
 
 
 def ecrire_inventaire(inventaire: dict, path: str="data/inventaire.json") -> None:
@@ -35,7 +40,7 @@ def afficher_inventaire(inventaire: dict) -> None:
 
 def afficher_tresorerie(tresorerie: int) -> None:
     print("La tresorerie actuelle :")
-    print(f"{tresorerie} euros")
+    print(f"{round(tresorerie, 2)} euros")
     print("-"*30)
 
 
@@ -54,13 +59,14 @@ def recolter(inventaire: dict, fruit: str, quantite: int) -> None:
         print("-"*30)
 
 
-def vendre(inventaire: dict, fruit: str, quantite: int, tresorerie: str) -> Union[Tuple, None]:
+def vendre(inventaire: dict, fruit: str, quantite: int, tresorerie: str, prix: dict) -> Union[Tuple, None]:
     """soustraire une quantite à un fruit présent dans l'inventaire"""
     try:
         if inventaire[fruit.lower()] >= quantite:
             inventaire[fruit.lower()] -= quantite
-            tresorerie = int(tresorerie) + 1 * quantite
-            print(f"Vendu {quantite} {fruit}.")
+            prix_kg = prix.get(fruit, 1)
+            tresorerie += prix_kg * quantite
+            print(f"Vendu {quantite} {fruit} au prix de {prix_kg} Kg.")
             ecrire_inventaire(inventaire)
             ecrire_tresorerie(tresorerie)
             return inventaire, tresorerie
@@ -80,12 +86,13 @@ def vendre(inventaire: dict, fruit: str, quantite: int, tresorerie: str) -> Unio
 if __name__ == "__main__":
     tresorerie = ouvrir_tresorerie()
     inventaire = ouvrir_inventaire()
+    prix = ouvrir_prix()
     
     afficher_tresorerie(tresorerie)
     afficher_inventaire(inventaire)
     
     recolter(inventaire, "bananes", 10)
-    inventaire, tresorerie = vendre(inventaire, "ananas", 5, tresorerie)
+    inventaire, tresorerie = vendre(inventaire, "ananas", 5, tresorerie, prix)
     
     afficher_tresorerie(tresorerie)
     afficher_inventaire(inventaire)
