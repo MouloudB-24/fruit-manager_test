@@ -3,28 +3,38 @@ from typing import Tuple, Union
 
 
 def ouvrir_inventaire(path: str="data/inventaire.json") -> None:
+    """summary"""
+    
     with open(path, "r") as f:
         inventaire = json.load(f)
     return inventaire
 
 
 def ouvrir_tresorerie(path: str="data/tresorerie.txt") -> None:
+    """summary"""
+    
     with open(path, "r", encoding="utf-8") as f:
         tresorerie = f.read()
         return float(tresorerie)
 
 def ouvrir_prix(path: str="data/prix.json") -> None:
+    """summary"""
+    
     with open(path, "r", encoding="utf-8") as f:
         prix = json.load(f)
         return prix
 
 
 def ecrire_inventaire(inventaire: dict, path: str="data/inventaire.json") -> None:
+    """summary"""
+    
     with open(path, "w", encoding="utf-8") as f:
         json.dump(inventaire, f, ensure_ascii=False, indent=4)
 
 
 def ecrire_tresorerie(tresorerie: int, path: str="data/tresorerie.txt") -> None:
+    """summary"""
+    
     with open(path, "w", encoding="utf-8") as f:
         f.write(str(tresorerie))
           
